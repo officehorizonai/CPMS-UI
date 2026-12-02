@@ -1,0 +1,32 @@
+.group-permission-item {
+  width: 100%;
+  background: rgba(200, 200, 200, 0.3);
+  padding: 4px 8px;
+  margin-top: 1.5rem;
+  position: relative;
+  .group-label {
+    position: absolute;
+    top: -13px;
+    left: 8px;
+    padding: 5px;
+    border-radius: 3px;
+    background: #eee;
+    border: 1px dashed #fff;
+  }
+  // antd 5 Checkbox.Group mặc định display: inline-flex → Row bên trong co lại theo nội dung.
+  // Ép thành khối để lưới quyền chiếm hết chiều ngang.
+  .permission-group.ant-checkbox-group {
+    display: block;
+    width: 100%;
+  }
+  // Lưới 6 cột: tên quyền dài thì cắt "..." (hover xem đầy đủ qua title)
+  .permission-item {
+    max-width: 100%;
+    margin-inline-start: 0;
+    > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}

@@ -1,0 +1,226 @@
+.fee-receipt-container {
+  .ant-table-content {
+    overflow: auto hidden !important;
+  }
+}
+
+.text-data {
+  font-size: 12px;
+}
+
+.mx-auto {
+  margin: 0 auto;
+}
+
+#logo-app {
+  position: absolute;
+  top: 20px;
+  right: 50px;
+}
+
+/* ============================================================
+   PHIẾU THU - giao diện chi tiết (đồng thời là vùng để in)
+   ============================================================ */
+#receipt-detail {
+  --receipt-brand: @primary-color;
+  --receipt-border: #e6e6e6;
+  --receipt-soft: #faf3f3;
+
+  max-width: 900px;
+
+  padding: 32px 36px !important;
+  background-color: #fff;
+  color: #1a1a1a;
+  border: 1px solid var(--receipt-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+  font-size: 13px;
+  line-height: 1.6;
+
+  /* --- Phần đầu: logo + tiêu đề --- */
+  .receipt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 3px solid var(--receipt-brand);
+
+    &__logo img,
+    &__brand img {
+      max-height: 64px;
+      object-fit: contain;
+    }
+
+    &__title {
+      flex: 1;
+      text-align: center;
+
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--receipt-brand);
+      }
+
+      .receipt-header__project {
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+      }
+    }
+  }
+
+  /* --- Khối thông tin người nộp / thông tin phiếu --- */
+  .receipt-parties {
+    display: flex;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .receipt-info-block {
+    flex: 1;
+    background: var(--receipt-soft);
+    border: 1px solid var(--receipt-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+
+    &__row {
+      display: flex;
+      margin-bottom: 6px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    &__label {
+      min-width: 130px;
+      color: #777;
+    }
+
+    &__value {
+      flex: 1;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+  }
+
+  /* --- Bảng các khoản phí --- */
+  .receipt-table {
+    width: 100%;
+    margin-top: 24px;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--receipt-border);
+
+    thead th {
+      background: var(--receipt-brand);
+      color: #fff;
+      font-weight: 600;
+      padding: 8px 12px;
+      text-align: left;
+      border: none;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-top: 1px solid var(--receipt-border);
+      vertical-align: top;
+      background: #f7f7f7;
+    }
+
+    .cell-amount {
+      text-align: right;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  }
+
+  .receipt-empty {
+    margin-top: 16px;
+    text-align: center;
+    color: #999;
+    font-style: italic;
+  }
+
+  /* --- Phần tổng tiền --- */
+  .receipt-summary {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+
+    &__box {
+      min-width: 320px;
+    }
+
+    &__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 6px 0;
+    }
+
+    &__label {
+      color: #555;
+    }
+
+    &__value {
+      font-weight: 600;
+    }
+
+    &__total {
+      margin-top: 6px;
+      padding: 10px 14px;
+      background: var(--receipt-soft);
+      border: 1px solid var(--receipt-brand);
+      border-radius: 8px;
+
+      .receipt-summary__label,
+      .receipt-summary__value {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--receipt-brand);
+      }
+    }
+  }
+
+  /* --- Chữ ký --- */
+  .receipt-signatures {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 36px;
+    text-align: center;
+
+    &__item {
+      flex: 1;
+
+      .receipt-signatures__role {
+        font-weight: 600;
+        margin-bottom: 56px;
+      }
+
+      .receipt-signatures__line {
+        border-top: 1px dashed #bbb;
+        width: 80%;
+        margin: 0 auto;
+      }
+    }
+  }
+}
+
+/* Khi in: bỏ bóng đổ, bo góc và viền để phiếu phẳng, sạch trên giấy */
+@media print {
+  #receipt-detail {
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+    max-width: 100%;
+    padding: 0 !important;
+  }
+}

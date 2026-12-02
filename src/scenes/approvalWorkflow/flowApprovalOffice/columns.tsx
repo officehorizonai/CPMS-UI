@@ -1,0 +1,38 @@
+import SystemColumn from '@components/DataTable/columns'
+import { L } from '@lib/abpUtility'
+import AppConsts from '@lib/appconst'
+import { renderIsActiveBlue } from '@lib/helper'
+
+const { align, listPositionType } = AppConsts
+
+const columns = (actionColumn?) => {
+  const data = [
+    actionColumn,
+    {
+      title: () => <> {L('REQUEST_APPROVAL_FROM')}</>,
+      dataIndex: 'approvalOrder',
+      key: 'approvalOrder',
+
+      width: 130,
+      align: align.center,
+      render: (approvalOrder) => (
+        <div>{L(listPositionType.find((item) => item.value === approvalOrder)?.label ?? '--')}</div>
+      )
+    },
+    {
+      title: () => <> {L('REQUEST_STATUS')}</>,
+      dataIndex: 'isActive',
+      key: 'isActive',
+
+      width: 150,
+      align: align.center,
+      render: renderIsActiveBlue
+    },
+
+    SystemColumn
+  ]
+
+  return data
+}
+
+export default columns

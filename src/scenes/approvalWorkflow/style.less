@@ -1,0 +1,102 @@
+// ─── Approval Workflow — shared modal styles (used by all flow modules) ───────
+
+// Variables
+@border-radius-card: 8px;
+@border-radius-btn: 8px;
+@border-radius-tag: 6px;
+@color-row-bg: #fafafa;
+@color-row-border: #f0f0f0;
+@color-step-bar-bg: #f5f7fa;
+@color-tag-position-bg: #dee3ed;
+@color-tag-position-text: #111820;
+
+// ── Step indicator bar ────────────────────────────────────────────────────────
+.flow-step-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    background: @color-step-bar-bg;
+    border-radius: @border-radius-card;
+
+    .flow-step-arrow {
+        color: #bfbfbf;
+        font-size: 12px;
+    }
+
+    .ant-tag {
+        border-radius: @border-radius-tag;
+        font-weight: 600;
+        cursor: default;
+    }
+}
+
+// ── Approval row card ─────────────────────────────────────────────────────────
+.flow-approval-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 36px;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 12px 16px;
+    background: @color-row-bg;
+    border-radius: @border-radius-card;
+    border: 1px solid @color-row-border;
+
+    .flow-approval-row__level {
+        padding-bottom: 8px;
+
+        .ant-tag {
+            border-radius: @border-radius-tag;
+            font-weight: 600;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+    }
+
+    .flow-approval-row__field {
+        margin-bottom: 0;
+    }
+
+    .flow-approval-row__remove {
+        margin-bottom: 0;
+        height: 32px;
+    }
+}
+
+// ── Add row button ────────────────────────────────────────────────────────────
+.flow-add-btn {
+    border-radius: @border-radius-btn;
+    height: 40px;
+    max-width: 220px;
+}
+
+// ── Company tab — create button row ──────────────────────────────────────────
+.flow-company-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+// ── Position tag in table cell ────────────────────────────────────────────────
+.flow-position-tag {
+    border-radius: @border-radius-tag;
+    font-weight: 500;
+    color: @color-tag-position-text;
+    background-color: @color-tag-position-bg;
+    border: none;
+    margin: 0;
+}
+
+// ── Section heading (REQUEST_CONFIG label) ────────────────────────────────────
+.flow-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: block;
+}
+
+// ── Tab content wrapper ───────────────────────────────────────────────────────
+.flow-tab-content {
+    padding: 8px 0;
+}

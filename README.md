@@ -1,0 +1,61 @@
+
+
+# ASP.NET Boilerplate ReactJS Template
+
+The React.js integration for ABP Boilerplate framework. This template is built on React+Mobx+Typescript.
+
+## Getting Started
+
+### Installing
+
+After cloning repository, first install npm packages:
+
+```sh
+cd reactjs
+npm install
+```
+
+And then start
+
+```
+npm start
+```
+
+## Deployment
+
+```sh
+npm build
+```
+
+## Built With
+
+- [React](https://reactjs.org/) - The JavaScript library for building user interfaces
+- [Typescript](https://www.typescriptlang.org/) - Used for static typing
+- [Mobx](https://mobx.js.org/) - Simple, scalable state management
+- [AntDesign](https://ant.design/) - A design system with values of Nature and Determinacy for better user experience of enterprise applications
+
+# Architecture
+
+This framework is designed by utilizing MVC design pattern and layered architecture as follows:
+
+- All Backend communications are done by service layer.
+- For every Container Component there exists one Store and one Model.
+- Store has state of application so it consumes service See "Defining data stores". All service functions will be called in store not in Component. Component executes Store actions when state is needed.
+- Presentational Component can use store directly by injecting the store or Props from Container Component can be passed in it.
+- Container or Presentational Component can invoke store actions and automatic rendering of component will be done by Mobx.
+
+
+- Thư mục "services" chứa các file giao tiếp API với Backend
+- Thư mục "stores" chứa các file store kết nối với file service để lưu trữ or khỏi tạo dữ liệu ban đầu
+- Thư mục "screen" chứa các màn hình và component đặc trưng của từng page 
+- Thư mục "components" chứa các thành phần UI sử dụng chung 1 or nhiều màn hình
+- Quy tắc code: Screen chứa UI, từ UI muốn call api thông qua Stores tương ứng, từ stores gọi xuống file service tương ứng
+- Quy tăc đặt tên key: mànHình_thànhPhần_keyCầnDịch, ví dụ: FEEDBACK_FILTER_STATUS
+
+
+
+## Authors of ASP.NET Boilerplate ReactJS Template
+
+- **Rashiduddin Yoldash** - _Initial work_ - [ryoldash](https://github.com/ryoldash)
+- **Mehmet Yasir Aktunç** - _Initial work_ - [mhmtyasr](https://github.com/mhmtyasr)
+- **Samet Kabay** - _Initial work_ - [smtkby](https://github.com/smtkby)

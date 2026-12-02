@@ -1,0 +1,279 @@
+// ─── Design Tokens ────────────────────────────────────────────────────────────
+@color-primary: #1d6fa4;
+@color-primary-light: #e8f4fd;
+@color-green: #389e0d;
+@color-green-light: #f6ffed;
+@color-red: #cf1322;
+@color-orange: #d46b08;
+@color-orange-light: #fff7e6;
+@color-surface: #ffffff;
+@color-bg: #f0f4f8;
+@color-border: #e2e8f0;
+@color-text-primary: #1a202c;
+@color-text-secondary: #4a5568;
+
+@radius-sm: 4px;
+@radius-md: 8px;
+
+@shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+// ─── Legacy (kept for Section B compatibility) ────────────────────────────────
+
+.unit-text-hightlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: @radius-sm;
+    font-weight: 700;
+    font-size: 13px;
+    background-color: @color-orange-light;
+    border: 1.5px solid #ffd591;
+    color: @color-orange;
+    margin-bottom: 8px;
+}
+
+.warning-fee-table-items {
+    color: #faad14;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+// ─── Table Row States ─────────────────────────────────────────────────────────
+
+.row-past-paid {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.row-paid td {
+    background-color: #dbeafe !important;
+}
+
+.row-remove td {
+    color: @color-red;
+    text-decoration: line-through;
+    background-color: #fff1f0 !important;
+}
+
+.row-total td {
+    background-color: #fef9c3 !important;
+    font-weight: 600;
+}
+
+.row-new td {
+    background-color: #dcfce7 !important;
+}
+
+.row-addendum-new td {
+    background-color: #dcfce7 !important;
+}
+
+.row-addendum-changed td {
+    background-color: #fef3c7 !important;
+}
+
+// ─── Modal Title ──────────────────────────────────────────────────────────────
+
+.addendum-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: @color-text-primary;
+
+    &__icon {
+        color: @color-primary;
+        font-size: 16px;
+    }
+}
+
+// ─── Info Cards (Section A only) ─────────────────────────────────────────────
+//
+//   --readonly  : HĐ Gốc — nền xám, viền xám, header xám nhạt
+//   --editable  : PLHĐ   — viền xanh nổi, header gradient, text trắng
+
+.addendum-card {
+    border-radius: 10px;
+    border: 1.5px solid @color-border;
+    box-shadow: @shadow-card;
+    background: @color-surface;
+    height: 100%;
+
+    .ant-card-head {
+        border-radius: @radius-md @radius-md 0 0;
+        min-height: 44px;
+        padding: 0 16px;
+    }
+
+    .ant-card-body {
+        padding: 16px;
+    }
+
+    // ── HĐ Gốc — "đọc thôi, đừng động vào" ──────────────────────
+    &--readonly {
+        border-color: #c9d2db;
+        background: #f9fafb;
+
+        .ant-card-head {
+            background: #edf0f3;
+            border-bottom: 1.5px solid #c9d2db;
+        }
+
+        // input disabled bên trong card này dùng màu nhạt hơn để nhấn
+        .ant-input[disabled] {
+            background: #f2f4f6 !important;
+            color: #6b7280 !important;
+            border-color: #d1d9e0 !important;
+        }
+    }
+
+    // ── PLHĐ — "đây mới là phần cần điền" ───────────────────────
+    &--editable {
+        border: 2px solid #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1), @shadow-card;
+
+        .ant-card-head {
+            background: linear-gradient(135deg, #1d6fa4 0%, #2563eb 100%);
+            border-bottom: none;
+        }
+
+        .addendum-card__title {
+            color: #ffffff;
+
+            .anticon {
+                color: #93c5fd;
+            }
+        }
+
+        .addendum-card__status-badge--editable {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+    }
+
+    // ── Card title row ────────────────────────────────────────────
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        font-size: 13px;
+        font-weight: 600;
+        color: @color-text-primary;
+
+        >span:first-of-type {
+            flex: 1;
+        }
+
+        .anticon {
+            color: @color-primary;
+            flex-shrink: 0;
+        }
+    }
+
+    // ── Status badge (top-right of card header) ───────────────────
+    &__status-badge {
+        flex-shrink: 0;
+        font-size: 11px;
+        font-weight: 500;
+        padding: 1px 9px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+
+        &--readonly {
+            background: #dde3e8;
+            color: #4a5568;
+            border-color: #c9d2db;
+        }
+
+        &--editable {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+    }
+}
+
+// ─── Unit card (Section C preview) ───────────────────────────────────────────
+
+.addendum-unit-card {
+    margin-top: 12px;
+}
+
+// ─── Section C heading bar ────────────────────────────────────────────────────
+
+.addendum-section-block {
+    margin-top: 20px;
+}
+
+.addendum-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 7px 12px;
+    background: @color-primary-light;
+    border-left: 3px solid @color-primary;
+    border-radius: 0 @radius-sm @radius-sm 0;
+    color: @color-primary;
+
+    .anticon {
+        font-size: 14px;
+    }
+}
+
+// ─── Preview side headers ─────────────────────────────────────────────────────
+
+.addendum-preview-side-header {
+    display: flex;
+    align-items: center;
+    padding: 4px 10px;
+    margin-bottom: 4px;
+    background: #f8fafc;
+    border: 1px solid @color-border;
+    border-radius: @radius-sm;
+
+    &--new {
+        background: @color-green-light;
+        border-color: #b7eb8f;
+    }
+}
+
+// ─── Ant Design global overrides ─────────────────────────────────────────────
+
+// Disabled inputs — WCAG AA contrast
+.ant-input[disabled],
+.ant-input-number-disabled .ant-input-number-input {
+    background-color: #f4f6f8 !important;
+    color: #374151 !important;
+    border-color: @color-border !important;
+    font-weight: 500;
+}
+
+.ant-table-thead>tr>th {
+    font-size: 12px;
+    font-weight: 600;
+    background: #f7fafd;
+    color: @color-text-secondary;
+    padding: 6px 8px;
+}
+
+.ant-table-tbody>tr>td {
+    font-size: 12px;
+    padding: 5px 8px;
+}
+
+.ant-form-item-label>label {
+    font-size: 12px;
+    font-weight: 500;
+    color: @color-text-secondary;
+}
+
+.ant-modal-body {
+    padding: 0;
+}
